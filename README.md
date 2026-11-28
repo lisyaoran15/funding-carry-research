@@ -103,4 +103,4 @@ docs/
 results/2026-10-28/       outputs of the published run
 ```
 
-This is research code, not investment advice.
+This is research code, not investment advice. Licensed under the [MIT License](LICENSE).
