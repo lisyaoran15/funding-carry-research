@@ -1,0 +1,59 @@
+  BTCUSDT: 2020-01-01 -> 2023-12-31, 34,864 hours
+  ETHUSDT: 2020-01-05 -> 2023-12-31, 34,768 hours
+  SOLUSDT: 2020-09-18 -> 2023-12-31, 28,636 hours
+  BNBUSDT: 2020-02-15 -> 2023-12-31, 33,785 hours
+  XRPUSDT: 2020-01-11 -> 2023-12-31, 34,648 hours
+  DOGEUSDT: 2020-07-15 -> 2023-12-31, 30,172 hours
+
+== main rule
+per year (return on capital): 2020: +6.5%, 2021: +18.3%, 2022: +0.0%, 2023: +0.5%
+per pair (units: fraction of one capital slot):
+          trades  net pnl / slot  funding  basis_other   fees  liquidations
+BTCUSDT     18.0           0.282    0.326        0.013 -0.057           0.0
+ETHUSDT     13.0           0.404    0.465       -0.014 -0.048           0.0
+SOLUSDT     16.0           0.192    0.242        0.007 -0.058           0.0
+BNBUSDT     26.0           0.232    0.307        0.008 -0.083           0.0
+XRPUSDT     19.0           0.332    0.513       -0.107 -0.075           1.0
+DOGEUSDT    18.0           0.079    0.327       -0.183 -0.065           2.0
+
+== main rule, perp maker
+per year (return on capital): 2020: +7.1%, 2021: +19.1%, 2022: +0.0%, 2023: +0.8%
+per pair (units: fraction of one capital slot):
+          trades  net pnl / slot  funding  basis_other   fees  liquidations
+BTCUSDT     18.0           0.297    0.326        0.013 -0.042           0.0
+ETHUSDT     13.0           0.417    0.466       -0.014 -0.035           0.0
+SOLUSDT     16.0           0.206    0.242        0.007 -0.043           0.0
+BNBUSDT     26.0           0.254    0.307        0.008 -0.061           0.0
+XRPUSDT     19.0           0.351    0.514       -0.108 -0.055           1.0
+DOGEUSDT    18.0           0.095    0.327       -0.184 -0.049           2.0
+
+== always hold (benchmark)
+per year (return on capital): 2020: +8.3%, 2021: +18.1%, 2022: -5.6%, 2023: +4.6%
+per pair (units: fraction of one capital slot):
+          trades  net pnl / slot  funding  basis_other   fees  liquidations
+BTCUSDT      1.0           0.544    0.566        0.001 -0.023           0.0
+ETHUSDT      1.0           0.681    0.737       -0.020 -0.036           0.0
+SOLUSDT      3.0          -0.190    0.045       -0.177 -0.058           2.0
+BNBUSDT      1.0          -0.027    0.003       -0.001 -0.029           0.0
+XRPUSDT      3.0           0.516    0.668       -0.106 -0.047           2.0
+DOGEUSDT    10.0          -0.003    0.438       -0.378 -0.063           9.0
+
+== summary
+scenario                 main rule  main rule, perp maker  always hold (benchmark)
+return / yr on capital    0.063394               0.067534                 0.063395
+max drawdown             -0.030636              -0.030421                -0.058294
+worst month              -0.001053              -0.000683                -0.038965
+trades                  110.000000             110.000000                19.000000
+mean days held           17.886742              17.886742               433.804825
+% time capital used       0.224605               0.224605                 0.940901
+margin rebalances       269.000000             271.000000               685.000000
+liquidations              3.000000               3.000000                13.000000
+
+== criteria (main rule)
+  return >= 8% / yr: FAIL
+  positive in >= 3/4 years: pass
+  drawdown <= 10%: pass
+  0 liquidations: FAIL
+  positive in >= 5/6 pairs: pass
+=> FAIL
+saved to output/step2

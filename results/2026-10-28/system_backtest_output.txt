@@ -1,0 +1,57 @@
+
+== walk-forward 2022-01-01 -> 2026-10-25 (4.8 years)
+capital 4,000 -> 4,018 USDT; return/yr +0.09%; max drawdown -0.06%; mean capital in use 1%
+per year: 2022: +0.02%, 2023: +0.00%, 2024: +0.43%, 2025: +0.00%, 2026: +0.00%
+trades 7, mean days held 11.9, extensions 0, margin rebalances 3
+return on capital while invested: +8.9%/yr; USDT deposit benchmark 5%/yr
+PnL split (USDT): {'funding': 33.1, 'basis_other': 3.8, 'fees': -18.8, 'pnl': 18.1}
+
+per pair:
+          trades  pnl  funding  basis  fees  days_held
+pair                                                  
+AAVEUSDT       1  0.9      2.2    0.7  -2.0       21.0
+INJUSDT        1  1.9      3.6    0.7  -2.4        6.0
+ETHUSDT        2  7.3     11.9    1.2  -5.8       13.5
+BTCUSDT        3  8.0     15.4    1.2  -8.6        9.7
+
+exit reasons: {'OI flush': 4, 'holding period over': 3}
+
+portfolio per quarter:
+      date  n  rho   k           portfolio
+2022-01-01  4 0.74 1.0  BTC, ETH, ADA, XLM
+2022-04-01  4 0.85 1.0 BTC, ETH, AAVE, XLM
+2022-07-01  5 0.68 1.0       BTC, ETH, ADA
+2022-10-01  7 0.61 1.0            BTC, ETH
+2023-01-01  8 0.36 1.0            BTC, ETH
+2023-04-01  8 0.39 1.0            BTC, ETH
+2023-07-01  8 0.36 1.0            BTC, ETH
+2023-10-01  8 0.33 1.0            BTC, ETH
+2024-01-01  8 0.46 1.0            BTC, ETH
+2024-04-01  4 0.73 1.0            BTC, ETH
+2024-07-01  4 0.75 1.0            BTC, ETH
+2024-10-01  4 0.75 1.0       BTC, ETH, INJ
+2025-01-01  4 0.77 1.0            BTC, ETH
+2025-04-01  5 0.59 1.0            BTC, ETH
+2025-07-01  4 0.55 1.0            BTC, ETH
+2025-10-01  4 0.57 1.0            BTC, ETH
+2026-01-01  5 0.32 1.0            BTC, ETH
+2026-04-01  7 0.31 1.0            BTC, ETH
+2026-07-01  8 0.30 1.0            BTC, ETH
+2026-10-01  5 0.25 1.0            BTC, ETH
+
+events: none
+
+historical stress (portfolio PnL over the window, % of C):
+  LUNA: +0.00%, trough in window +0.00%
+  FTX: +0.00%, trough in window +0.00%
+  Aug 2024 crash: +0.00%, trough in window +0.00%
+  10 Oct 2025 crash: +0.00%, trough in window +0.00%
+
+== criteria
+  return >= 8%/yr: FAIL
+  drawdown <= D_max: pass
+  0 liquidations: pass
+  positive in >= 4/5 years: FAIL
+  stress after scaling <= D_max: pass
+=> FAIL
+saved to output/system
